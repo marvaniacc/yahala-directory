@@ -1,16 +1,169 @@
+
 media:
   input: src/assets/blog
   output: ../../assets/blog
+
 content:
-  - name: blog
-    label: Blog
+  - name: doctors
+    label: الأطباء
     type: collection
-    path: src/content/blog
+    path: src/content/doctors
     filename: '{primary}.md'
+
     fields:
-      - { name: title, type: string, required: true }
-      - { name: description, type: text }
-      - { name: author, type: string }
-      - { name: cover, type: image }
-      - { name: date, type: date, required: true }
-      - { name: body, type: rich-text }
+      - name: title
+        label: اسم الطبيب
+        type: string
+        required: true
+
+      - name: thumbnail
+        label: صورة الطبيب
+        type: image
+
+      - name: specialties
+        label: التخصص
+        type: select
+        required: true
+        options:
+          values:
+            - value: cardiology
+              label: طب القلب
+            - value: pediatrics
+              label: طب الأطفال
+            - value: dentistry
+              label: طب الأسنان
+            - value: dermatology
+              label: الأمراض الجلدية
+            - value: ophthalmology
+              label: طب العيون
+            - value: obstetrics-gynecology
+              label: طب النساء والتوليد
+            - value: orthopedics
+              label: جراحة العظام
+            - value: psychiatry
+              label: الطب النفسي
+            - value: general-surgery
+              label: جراحة عامة
+            - value: ent
+              label: طب الأنف والأذن والحنجرة
+
+      - name: medical_license
+        label: رقم الترخيص الطبي
+        type: string
+
+      - name: cities
+        label: المدينة
+        type: select
+        required: true
+        options:
+          values:
+            - value: tehran
+              label: طهران
+            - value: mashhad
+              label: مشهد
+            - value: isfahan
+              label: أصفهان
+            - value: shiraz
+              label: شیراز
+            - value: tabriz
+              label: تبریز
+            - value: karaj
+              label: کرج
+            - value: qom
+              label: قم
+            - value: ahvaz
+              label: الأهواز
+
+      - name: description
+        label: نبذة عن الطبيب
+        type: rich-text
+
+      - name: clinics
+        label: العيادات
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: اسم العيادة
+            type: string
+
+          - name: address
+            label: عنوان العيادة
+            type: string
+
+      - name: seo_content
+        label: محتوى SEO طويل
+        type: rich-text
+
+  - name: hospitals
+    label: المستشفيات
+    type: collection
+    path: src/content/hospitals
+    filename: '{primary}.md'
+
+    fields:
+      - name: title
+        label: اسم المستشفى
+        type: string
+        required: true
+
+      - name: thumbnail
+        label: صورة المستشفى
+        type: image
+
+      - name: hospital_type
+        label: نوع المستشفى
+        type: select
+        required: true
+        options:
+          values:
+            - value: public
+              label: حكومي
+            - value: private
+              label: خاص
+            - value: specialized
+              label: تخصصي
+
+      - name: specialties
+        label: التخصصات الطبية
+        type: string
+        list: true
+
+      - name: cities
+        label: المدينة
+        type: select
+        required: true
+        options:
+          values:
+            - value: tehran
+              label: طهران
+            - value: mashhad
+              label: مشهد
+            - value: isfahan
+              label: أصفهان
+            - value: shiraz
+              label: شیراز
+            - value: tabriz
+              label: تبریز
+            - value: karaj
+              label: کرج
+            - value: qom
+              label: قم
+            - value: ahvaz
+              label: الأهواز
+
+      - name: medical_license
+        label: رقم ترخيص المستشفى
+        type: string
+
+      - name: description
+        label: نبذة عن المستشفى
+        type: rich-text
+
+      - name: address
+        label: عنوان المستشفى
+        type: string
+
+      - name: seo_content
+        label: محتوى SEO طويل
+        type: rich-text
