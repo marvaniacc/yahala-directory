@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content'; import BaseLayout from '../../layouts/BaseLayout.astro';
 export async function getStaticPaths(){const entries=await getCollection('hospitals');return entries.map(entry=>({params:{id:entry.id},props:{entry}}))}
-const {entry}=Astro.props; const cities={tehran:'طهران',mashhad:'مشهد',isfahan:'أصفهان',shiraz:'شيراز',tabriz:'تبريز',karaj:'كرج',qom:'قم',ahvaz:'الأهواز'};
+const {entry}=Astro.props; const base=import.meta.env.BASE_URL; const cities={tehran:'طهران',mashhad:'مشهد',isfahan:'أصفهان',shiraz:'شيراز',tabriz:'تبريز',karaj:'كرج',qom:'قم',ahvaz:'الأهواز'};
 const types={public:'مستشفى حكومي',private:'مستشفى خاص',specialized:'مستشفى تخصصي'};
 ---
-<BaseLayout title={`${entry.data.title} | Yahala`} description={entry.data.description||`معلومات عن ${entry.data.title} في إيران.`}><article class="detail"><a class="back" href="/hospitals/">← العودة إلى المستشفيات</a><div class="profile">{entry.data.thumbnail&&<img src={entry.data.thumbnail.src} alt={entry.data.title}/>}<div><span class="eyebrow">ملف مستشفى</span><h1>{entry.data.title}</h1><p>{types[entry.data.hospital_type]||entry.data.hospital_type}</p><small>⌖ {cities[entry.data.cities]||entry.data.cities}</small></div></div>
+<BaseLayout title={`${entry.data.title} | Yahala`} description={entry.data.description||`معلومات عن ${entry.data.title} في إيران.`}><article class="detail"><a class="back" href={`${base}hospitals/`}>← العودة إلى المستشفيات</a><div class="profile">{entry.data.thumbnail&&<img src={entry.data.thumbnail.src} alt={entry.data.title}/>}<div><span class="eyebrow">ملف مستشفى</span><h1>{entry.data.title}</h1><p>{types[entry.data.hospital_type]||entry.data.hospital_type}</p><small>⌖ {cities[entry.data.cities]||entry.data.cities}</small></div></div>
 {entry.data.description&&<section><h2>نبذة عن المستشفى</h2><p>{entry.data.description}</p></section>}
 {entry.data.specialties?.length>0&&<section><h2>التخصصات الطبية</h2><ul>{entry.data.specialties.map(s=><li>{s}</li>)}</ul></section>}
 {entry.data.address&&<section><h2>العنوان</h2><p>{entry.data.address}</p></section>}
