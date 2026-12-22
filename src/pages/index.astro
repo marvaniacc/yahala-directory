@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-const doctors=await getCollection('doctors'); const hospitals=await getCollection('hospitals'); const base=import.meta.env.BASE_URL;
+const doctors=await getCollection('doctors'); const hospitals=await getCollection('hospitals'); const base=import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const cities={tehran:'طهران',mashhad:'مشهد',isfahan:'أصفهان',shiraz:'شيراز',tabriz:'تبريز',karaj:'كرج',qom:'قم',ahvaz:'الأهواز'};
 const specs={cardiology:'طب القلب',pediatrics:'طب الأطفال',dentistry:'طب الأسنان',dermatology:'الأمراض الجلدية',ophthalmology:'طب العيون','obstetrics-gynecology':'طب النساء والتوليد',orthopedics:'جراحة العظام',psychiatry:'الطب النفسي','general-surgery':'الجراحة العامة',ent:'الأنف والأذن والحنجرة'};
 const types={public:'مستشفى حكومي',private:'مستشفى خاص',specialized:'مستشفى تخصصي'};
