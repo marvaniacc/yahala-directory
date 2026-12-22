@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content'; import BaseLayout from '../../layouts/BaseLayout.astro';
 export async function getStaticPaths(){const entries=await getCollection('doctors');return entries.map(entry=>({params:{id:entry.id},props:{entry}}))}
-const {entry}=Astro.props; const cities={tehran:'طهران',mashhad:'مشهد',isfahan:'أصفهان',shiraz:'شيراز',tabriz:'تبريز',karaj:'كرج',qom:'قم',ahvaz:'الأهواز'};
+const {entry}=Astro.props; const base=import.meta.env.BASE_URL; const cities={tehran:'طهران',mashhad:'مشهد',isfahan:'أصفهان',shiraz:'شيراز',tabriz:'تبريز',karaj:'كرج',qom:'قم',ahvaz:'الأهواز'};
 const specs={cardiology:'طب القلب',pediatrics:'طب الأطفال',dentistry:'طب الأسنان',dermatology:'الأمراض الجلدية',ophthalmology:'طب العيون','obstetrics-gynecology':'طب النساء والتوليد',orthopedics:'جراحة العظام',psychiatry:'الطب النفسي','general-surgery':'الجراحة العامة',ent:'الأنف والأذن والحنجرة'};
 ---
-<BaseLayout title={`${entry.data.title} | Yahala`} description={entry.data.description||`معلومات عن ${entry.data.title} في إيران.`}><article class="detail"><a class="back" href="/doctors/">← العودة إلى الأطباء</a><div class="profile">{entry.data.thumbnail&&<img src={entry.data.thumbnail.src} alt={entry.data.title}/>}<div><span class="eyebrow">ملف طبيب</span><h1>{entry.data.title}</h1><p>{specs[entry.data.specialties]||entry.data.specialties}</p><small>⌖ {cities[entry.data.cities]||entry.data.cities}</small></div></div>
+<BaseLayout title={`${entry.data.title} | Yahala`} description={entry.data.description||`معلومات عن ${entry.data.title} في إيران.`}><article class="detail"><a class="back" href={`${base}doctors/`}>← العودة إلى الأطباء</a><div class="profile">{entry.data.thumbnail&&<img src={entry.data.thumbnail.src} alt={entry.data.title}/>}<div><span class="eyebrow">ملف طبيب</span><h1>{entry.data.title}</h1><p>{specs[entry.data.specialties]||entry.data.specialties}</p><small>⌖ {cities[entry.data.cities]||entry.data.cities}</small></div></div>
 {entry.data.description&&<section><h2>نبذة عن الطبيب</h2><p>{entry.data.description}</p></section>}
 {entry.data.medical_license&&<section><h2>رقم الترخيص الطبي</h2><p>{entry.data.medical_license}</p></section>}
 {entry.data.clinics?.length>0&&<section><h2>العيادات والعناوين</h2>{entry.data.clinics.map(c=><div class="address"><h3>{c.name}</h3><p>{c.address}</p></div>)}</section>}
