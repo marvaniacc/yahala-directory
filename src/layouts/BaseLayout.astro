@@ -1,5 +1,6 @@
 ---
 const { title = 'Yahala | الدليل الطبي في إيران', description = 'دليل الأطباء والمستشفيات في إيران' } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -11,7 +12,7 @@ const { title = 'Yahala | الدليل الطبي في إيران', description 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="/">Yahala<span>.</span></a><nav><a href="/">الرئيسية</a><a href="/doctors/">الأطباء</a><a href="/hospitals/">المستشفيات</a></nav></div></header>
+<header class="site-header"><div class="header-inner"><a class="brand" href={base}>Yahala<span>.</span></a><nav><a href={base}>الرئيسية</a><a href={`${base}doctors/`}>الأطباء</a><a href={`${base}hospitals/`}>المستشفيات</a></nav></div></header>
 <main class="container"><slot /></main>
 <footer><div class="container">Yahala — دليلك لاكتشاف الأطباء والمستشفيات في إيران</div></footer>
 </body>
